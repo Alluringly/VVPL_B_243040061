@@ -1,0 +1,9 @@
+$ bash scripts/mutation-extra.sh
+M2 hapus release saat save gagal: TERDETEKSI oleh UT05 UT06 
+M3 hapus abort saat save gagal: TERDETEKSI oleh UT05 UT06 
+M4 hapus abort saat kelas penuh: TERDETEKSI oleh UT04 UT13 
+M5 batas bawah key 16 -> 17: TERDETEKSI oleh UT01 UT02 UT12 UT03 UT04 UT13 UT05 UT06 UT08 UT11 UT14 UT16 
+M6 batas atas key 64 -> 65: TERDETEKSI oleh UT10 
+M7 scope hanya studentId (tanpa term): TERDETEKSI oleh UT01 UT03 UT11 
+M8 replay tidak mengembalikan hasil pertama: TERDETEKSI oleh UT02 UT12 UT14 
+M9 complete tidak dipanggil: TERDETEKSI oleh UT01 UT02 UT12 UT03 UT06 UT14 
