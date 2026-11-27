@@ -1,0 +1,17 @@
+﻿[sendiri] ok 1 - BASELINE fake seat: tryReserve mengurangi kursi, release mengem
+[sendiri] ok 2 - UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi di
+[sendiri] ok 2 - UT02 replay key+payload sama -> hasil pertama, tanpa efek tamba
+[sendiri] ok 2 - UT12 replay tetap hasil pertama walau kursi kini penuh
+[sendiri] ok 2 - UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil 
+[sendiri] ok 2 - UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengura
+[sendiri] ok 2 - UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi ters
+[sendiri] ok 2 - UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas
+[sendiri] ok 2 - UT06 retry setelah save gagal berhasil tanpa kehilangan/menggan
+[sendiri] ok 2 - UT07 panjang key 15 ditolak INVALID_KEY tanpa mutasi
+[sendiri] ok 2 - UT08 panjang key 16 diterima
+[sendiri] ok 2 - UT09 panjang key 64 diterima
+[sendiri] ok 2 - UT10 panjang key 65 ditolak INVALID_KEY tanpa mutasi
+[sendiri] ok 2 - UT11 key sama pada mahasiswa atau term berbeda tidak saling men
+[sendiri] ok 2 - UT14 urutan properti objek tidak memengaruhi kesamaan payload
+[sendiri] ok 2 - UT15 key bukan string ditolak INVALID_KEY tanpa mutasi
+[sendiri] ok 2 - UT16 reserve mengembalikan conflict -> IDEMPOTENCY_CONFLICT tan

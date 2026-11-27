@@ -1,0 +1,29 @@
+﻿
+> krs-submit-enrollment-u8@1.0.0 test
+> node --test "test/**/*.test.js"
+
+[32mΓ£ö BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan [90m(3.2419ms)[39m[39m
+[32mΓ£ö UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat [90m(6.3711ms)[39m[39m
+[32mΓ£ö UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan [90m(0.9975ms)[39m[39m
+[32mΓ£ö UT12 replay tetap hasil pertama walau kursi kini penuh [90m(0.8194ms)[39m[39m
+[32mΓ£ö UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah [90m(0.9181ms)[39m[39m
+[32mΓ£ö UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses [90m(0.8717ms)[39m[39m
+[32mΓ£ö UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia [90m(0.7741ms)[39m[39m
+[32mΓ£ö UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan [90m(1.225ms)[39m[39m
+[32mΓ£ö UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi [90m(1.1816ms)[39m[39m
+[32mΓ£ö UT07 panjang key 15 ditolak INVALID_KEY tanpa mutasi [90m(0.9148ms)[39m[39m
+[32mΓ£ö UT08 panjang key 16 diterima [90m(0.6747ms)[39m[39m
+[32mΓ£ö UT09 panjang key 64 diterima [90m(2.7749ms)[39m[39m
+[32mΓ£ö UT10 panjang key 65 ditolak INVALID_KEY tanpa mutasi [90m(0.6432ms)[39m[39m
+[32mΓ£ö UT11 key sama pada mahasiswa atau term berbeda tidak saling mengambil hasil [90m(0.7586ms)[39m[39m
+[32mΓ£ö UT14 urutan properti objek tidak memengaruhi kesamaan payload [90m(0.5934ms)[39m[39m
+[32mΓ£ö UT15 key bukan string ditolak INVALID_KEY tanpa mutasi [90m(0.2438ms)[39m[39m
+[32mΓ£ö UT16 reserve mengembalikan conflict -> IDEMPOTENCY_CONFLICT tanpa efek samping [90m(0.3037ms)[39m[39m
+[34mΓä╣ tests 17[39m
+[34mΓä╣ suites 0[39m
+[34mΓä╣ pass 17[39m
+[34mΓä╣ fail 0[39m
+[34mΓä╣ cancelled 0[39m
+[34mΓä╣ skipped 0[39m
+[34mΓä╣ todo 0[39m
+[34mΓä╣ duration_ms 416.9188[39m

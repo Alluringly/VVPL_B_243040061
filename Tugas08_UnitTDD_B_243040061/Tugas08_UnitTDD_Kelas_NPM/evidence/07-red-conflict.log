@@ -1,0 +1,64 @@
+### RED konflik payload (UT03)
+$ npm test
+
+> krs-submit-enrollment-u8@1.0.0 test
+> node --test "test/**/*.test.js"
+
+TAP version 13
+# Subtest: BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+ok 1 - BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+  ---
+  duration_ms: 0.768566
+  type: 'test'
+  ...
+# Subtest: UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+ok 2 - UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+  ---
+  duration_ms: 1.396011
+  type: 'test'
+  ...
+# Subtest: UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+ok 3 - UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+  ---
+  duration_ms: 0.215524
+  type: 'test'
+  ...
+# Subtest: UT12 replay tetap hasil pertama walau kursi kini penuh
+ok 4 - UT12 replay tetap hasil pertama walau kursi kini penuh
+  ---
+  duration_ms: 1.219705
+  type: 'test'
+  ...
+# Subtest: UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+not ok 5 - UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+  ---
+  duration_ms: 1.001994
+  type: 'test'
+  location: '/home/claude/Tugas08_UnitTDD_Kelas_NPM/test/submitEnrollment.test.js:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'OK'
+    - 'IDEMPOTENCY_CONFLICT'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'IDEMPOTENCY_CONFLICT'
+  actual: 'OK'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/Tugas08_UnitTDD_Kelas_NPM/test/submitEnrollment.test.js:81:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.207675

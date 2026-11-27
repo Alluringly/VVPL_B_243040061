@@ -1,0 +1,70 @@
+### GREEN save gagal
+$ npm test
+
+> krs-submit-enrollment-u8@1.0.0 test
+> node --test "test/**/*.test.js"
+
+TAP version 13
+# Subtest: BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+ok 1 - BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+  ---
+  duration_ms: 0.601248
+  type: 'test'
+  ...
+# Subtest: UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+ok 2 - UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+  ---
+  duration_ms: 1.529386
+  type: 'test'
+  ...
+# Subtest: UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+ok 3 - UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+  ---
+  duration_ms: 1.163376
+  type: 'test'
+  ...
+# Subtest: UT12 replay tetap hasil pertama walau kursi kini penuh
+ok 4 - UT12 replay tetap hasil pertama walau kursi kini penuh
+  ---
+  duration_ms: 0.166563
+  type: 'test'
+  ...
+# Subtest: UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+ok 5 - UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+  ---
+  duration_ms: 0.16428
+  type: 'test'
+  ...
+# Subtest: UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+ok 6 - UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+  ---
+  duration_ms: 0.257965
+  type: 'test'
+  ...
+# Subtest: UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+ok 7 - UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+  ---
+  duration_ms: 0.154543
+  type: 'test'
+  ...
+# Subtest: UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan
+ok 8 - UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan
+  ---
+  duration_ms: 0.208209
+  type: 'test'
+  ...
+# Subtest: UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi
+ok 9 - UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi
+  ---
+  duration_ms: 0.193412
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.475127

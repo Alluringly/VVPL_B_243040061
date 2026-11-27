@@ -1,0 +1,181 @@
+== Diff mutation (asli -> mutan) ==
+35c35
+<     if (existing.fingerprint !== fingerprint) {
+---
+>     if (false) { // MUTANT: pemeriksaan fingerprint dihapus
+
+== Menjalankan test konflik payload (UT03) pada mutan ==
+TAP version 13
+1..0
+# Subtest: test/baseline.test.js
+ok 1 - test/baseline.test.js
+  ---
+  duration_ms: 50.746904
+  type: 'test'
+  ...
+# Subtest: UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+not ok 2 - UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+  ---
+  duration_ms: 1.966465
+  type: 'test'
+  location: '/home/claude/Tugas08_UnitTDD_Kelas_NPM/.tmp-mutation/test/submitEnrollment.test.js:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'OK'
+    - 'IDEMPOTENCY_CONFLICT'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'IDEMPOTENCY_CONFLICT'
+  actual: 'OK'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/Tugas08_UnitTDD_Kelas_NPM/.tmp-mutation/test/submitEnrollment.test.js:81:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111.483261
+
+== Menjalankan seluruh suite pada mutan ==
+TAP version 13
+# Subtest: BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+ok 1 - BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+  ---
+  duration_ms: 0.60799
+  type: 'test'
+  ...
+# Subtest: UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+ok 2 - UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+  ---
+  duration_ms: 2.792708
+  type: 'test'
+  ...
+# Subtest: UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+ok 3 - UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+  ---
+  duration_ms: 0.297364
+  type: 'test'
+  ...
+# Subtest: UT12 replay tetap hasil pertama walau kursi kini penuh
+ok 4 - UT12 replay tetap hasil pertama walau kursi kini penuh
+  ---
+  duration_ms: 0.247263
+  type: 'test'
+  ...
+# Subtest: UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+not ok 5 - UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+  ---
+  duration_ms: 0.855362
+  type: 'test'
+  location: '/home/claude/Tugas08_UnitTDD_Kelas_NPM/.tmp-mutation/test/submitEnrollment.test.js:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'OK'
+    - 'IDEMPOTENCY_CONFLICT'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'IDEMPOTENCY_CONFLICT'
+  actual: 'OK'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/Tugas08_UnitTDD_Kelas_NPM/.tmp-mutation/test/submitEnrollment.test.js:81:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+ok 6 - UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+  ---
+  duration_ms: 0.266035
+  type: 'test'
+  ...
+# Subtest: UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+ok 7 - UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+  ---
+  duration_ms: 0.231596
+  type: 'test'
+  ...
+# Subtest: UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan
+ok 8 - UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan
+  ---
+  duration_ms: 0.2593
+  type: 'test'
+  ...
+# Subtest: UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi
+ok 9 - UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi
+  ---
+  duration_ms: 0.214681
+  type: 'test'
+  ...
+# Subtest: UT07 panjang key 15 ditolak INVALID_KEY tanpa mutasi
+ok 10 - UT07 panjang key 15 ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.330604
+  type: 'test'
+  ...
+# Subtest: UT08 panjang key 16 diterima
+ok 11 - UT08 panjang key 16 diterima
+  ---
+  duration_ms: 0.332049
+  type: 'test'
+  ...
+# Subtest: UT09 panjang key 64 diterima
+ok 12 - UT09 panjang key 64 diterima
+  ---
+  duration_ms: 0.18533
+  type: 'test'
+  ...
+# Subtest: UT10 panjang key 65 ditolak INVALID_KEY tanpa mutasi
+ok 13 - UT10 panjang key 65 ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.099971
+  type: 'test'
+  ...
+# Subtest: UT11 key sama pada mahasiswa atau term berbeda tidak saling mengambil hasil
+ok 14 - UT11 key sama pada mahasiswa atau term berbeda tidak saling mengambil hasil
+  ---
+  duration_ms: 0.262169
+  type: 'test'
+  ...
+# Subtest: UT14 urutan properti objek tidak memengaruhi kesamaan payload
+ok 15 - UT14 urutan properti objek tidak memengaruhi kesamaan payload
+  ---
+  duration_ms: 0.339226
+  type: 'test'
+  ...
+# Subtest: UT15 key bukan string ditolak INVALID_KEY tanpa mutasi
+ok 16 - UT15 key bukan string ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.167799
+  type: 'test'
+  ...
+# Subtest: UT16 reserve mengembalikan conflict -> IDEMPOTENCY_CONFLICT tanpa efek samping
+ok 17 - UT16 reserve mengembalikan conflict -> IDEMPOTENCY_CONFLICT tanpa efek samping
+  ---
+  duration_ms: 0.11482
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.510266
+HASIL: MUTANT TERDETEKSI (UT03 gagal oleh assertion perilaku)

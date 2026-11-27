@@ -1,0 +1,5 @@
+﻿== Diff mutation (asli -> mutan) ==
+35c35
+<     if (existing.fingerprint !== fingerprint) {
+---
+>     if (false) { // MUTANT: pemeriksaan fingerprint dihapus

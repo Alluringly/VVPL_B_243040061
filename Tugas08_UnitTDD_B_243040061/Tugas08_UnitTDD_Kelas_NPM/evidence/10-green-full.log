@@ -1,0 +1,58 @@
+### GREEN kelas penuh
+$ npm test
+
+> krs-submit-enrollment-u8@1.0.0 test
+> node --test "test/**/*.test.js"
+
+TAP version 13
+# Subtest: BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+ok 1 - BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+  ---
+  duration_ms: 0.597353
+  type: 'test'
+  ...
+# Subtest: UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+ok 2 - UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+  ---
+  duration_ms: 1.367118
+  type: 'test'
+  ...
+# Subtest: UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+ok 3 - UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+  ---
+  duration_ms: 0.311149
+  type: 'test'
+  ...
+# Subtest: UT12 replay tetap hasil pertama walau kursi kini penuh
+ok 4 - UT12 replay tetap hasil pertama walau kursi kini penuh
+  ---
+  duration_ms: 0.272276
+  type: 'test'
+  ...
+# Subtest: UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+ok 5 - UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+  ---
+  duration_ms: 0.200594
+  type: 'test'
+  ...
+# Subtest: UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+ok 6 - UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+  ---
+  duration_ms: 0.261668
+  type: 'test'
+  ...
+# Subtest: UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+ok 7 - UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+  ---
+  duration_ms: 0.1578
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.095957

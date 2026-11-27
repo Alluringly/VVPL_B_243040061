@@ -1,0 +1,236 @@
+=== RUN BERSIH 1 (2026-11-23T11:18:19Z) ===
+$ npm test
+
+> krs-submit-enrollment-u8@1.0.0 test
+> node --test "test/**/*.test.js"
+
+TAP version 13
+# Subtest: BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+ok 1 - BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+  ---
+  duration_ms: 0.559208
+  type: 'test'
+  ...
+# Subtest: UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+ok 2 - UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+  ---
+  duration_ms: 2.592483
+  type: 'test'
+  ...
+# Subtest: UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+ok 3 - UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+  ---
+  duration_ms: 0.259048
+  type: 'test'
+  ...
+# Subtest: UT12 replay tetap hasil pertama walau kursi kini penuh
+ok 4 - UT12 replay tetap hasil pertama walau kursi kini penuh
+  ---
+  duration_ms: 0.135549
+  type: 'test'
+  ...
+# Subtest: UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+ok 5 - UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+  ---
+  duration_ms: 0.15752
+  type: 'test'
+  ...
+# Subtest: UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+ok 6 - UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+  ---
+  duration_ms: 0.221843
+  type: 'test'
+  ...
+# Subtest: UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+ok 7 - UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+  ---
+  duration_ms: 0.151792
+  type: 'test'
+  ...
+# Subtest: UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan
+ok 8 - UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan
+  ---
+  duration_ms: 0.223708
+  type: 'test'
+  ...
+# Subtest: UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi
+ok 9 - UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi
+  ---
+  duration_ms: 0.205508
+  type: 'test'
+  ...
+# Subtest: UT07 panjang key 15 ditolak INVALID_KEY tanpa mutasi
+ok 10 - UT07 panjang key 15 ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.337695
+  type: 'test'
+  ...
+# Subtest: UT08 panjang key 16 diterima
+ok 11 - UT08 panjang key 16 diterima
+  ---
+  duration_ms: 0.39444
+  type: 'test'
+  ...
+# Subtest: UT09 panjang key 64 diterima
+ok 12 - UT09 panjang key 64 diterima
+  ---
+  duration_ms: 0.168822
+  type: 'test'
+  ...
+# Subtest: UT10 panjang key 65 ditolak INVALID_KEY tanpa mutasi
+ok 13 - UT10 panjang key 65 ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.107798
+  type: 'test'
+  ...
+# Subtest: UT11 key sama pada mahasiswa atau term berbeda tidak saling mengambil hasil
+ok 14 - UT11 key sama pada mahasiswa atau term berbeda tidak saling mengambil hasil
+  ---
+  duration_ms: 0.16044
+  type: 'test'
+  ...
+# Subtest: UT14 urutan properti objek tidak memengaruhi kesamaan payload
+ok 15 - UT14 urutan properti objek tidak memengaruhi kesamaan payload
+  ---
+  duration_ms: 1.188223
+  type: 'test'
+  ...
+# Subtest: UT15 key bukan string ditolak INVALID_KEY tanpa mutasi
+ok 16 - UT15 key bukan string ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.117308
+  type: 'test'
+  ...
+# Subtest: UT16 reserve mengembalikan conflict -> IDEMPOTENCY_CONFLICT tanpa efek samping
+ok 17 - UT16 reserve mengembalikan conflict -> IDEMPOTENCY_CONFLICT tanpa efek samping
+  ---
+  duration_ms: 0.099871
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.939221
+=== RUN BERSIH 2 (2026-11-23T11:18:19Z) ===
+$ npm test
+
+> krs-submit-enrollment-u8@1.0.0 test
+> node --test "test/**/*.test.js"
+
+TAP version 13
+# Subtest: BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+ok 1 - BASELINE fake seat: tryReserve mengurangi kursi, release mengembalikan
+  ---
+  duration_ms: 0.658657
+  type: 'test'
+  ...
+# Subtest: UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+ok 2 - UT01 key baru + kursi ada -> OK, satu enrollment, satu kursi diambil, hasil dicatat
+  ---
+  duration_ms: 3.170936
+  type: 'test'
+  ...
+# Subtest: UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+ok 3 - UT02 replay key+payload sama -> hasil pertama, tanpa efek tambahan
+  ---
+  duration_ms: 0.28306
+  type: 'test'
+  ...
+# Subtest: UT12 replay tetap hasil pertama walau kursi kini penuh
+ok 4 - UT12 replay tetap hasil pertama walau kursi kini penuh
+  ---
+  duration_ms: 0.160671
+  type: 'test'
+  ...
+# Subtest: UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+ok 5 - UT03 key sama + classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah
+  ---
+  duration_ms: 0.161678
+  type: 'test'
+  ...
+# Subtest: UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+ok 6 - UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, tanpa pengurangan kursi, bukan hasil sukses
+  ---
+  duration_ms: 0.211076
+  type: 'test'
+  ...
+# Subtest: UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+ok 7 - UT13 key dapat dicoba lagi setelah CLASS_FULL ketika kursi tersedia
+  ---
+  duration_ms: 0.152772
+  type: 'test'
+  ...
+# Subtest: UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan
+ok 8 - UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim dibersihkan
+  ---
+  duration_ms: 0.291104
+  type: 'test'
+  ...
+# Subtest: UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi
+ok 9 - UT06 retry setelah save gagal berhasil tanpa kehilangan/menggandakan kursi
+  ---
+  duration_ms: 0.235953
+  type: 'test'
+  ...
+# Subtest: UT07 panjang key 15 ditolak INVALID_KEY tanpa mutasi
+ok 10 - UT07 panjang key 15 ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.349579
+  type: 'test'
+  ...
+# Subtest: UT08 panjang key 16 diterima
+ok 11 - UT08 panjang key 16 diterima
+  ---
+  duration_ms: 0.391188
+  type: 'test'
+  ...
+# Subtest: UT09 panjang key 64 diterima
+ok 12 - UT09 panjang key 64 diterima
+  ---
+  duration_ms: 0.175999
+  type: 'test'
+  ...
+# Subtest: UT10 panjang key 65 ditolak INVALID_KEY tanpa mutasi
+ok 13 - UT10 panjang key 65 ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.214012
+  type: 'test'
+  ...
+# Subtest: UT11 key sama pada mahasiswa atau term berbeda tidak saling mengambil hasil
+ok 14 - UT11 key sama pada mahasiswa atau term berbeda tidak saling mengambil hasil
+  ---
+  duration_ms: 0.21053
+  type: 'test'
+  ...
+# Subtest: UT14 urutan properti objek tidak memengaruhi kesamaan payload
+ok 15 - UT14 urutan properti objek tidak memengaruhi kesamaan payload
+  ---
+  duration_ms: 1.361446
+  type: 'test'
+  ...
+# Subtest: UT15 key bukan string ditolak INVALID_KEY tanpa mutasi
+ok 16 - UT15 key bukan string ditolak INVALID_KEY tanpa mutasi
+  ---
+  duration_ms: 0.147937
+  type: 'test'
+  ...
+# Subtest: UT16 reserve mengembalikan conflict -> IDEMPOTENCY_CONFLICT tanpa efek samping
+ok 17 - UT16 reserve mengembalikan conflict -> IDEMPOTENCY_CONFLICT tanpa efek samping
+  ---
+  duration_ms: 0.107363
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133.242803
